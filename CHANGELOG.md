@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [0.1.7] - 2026-12-09
+
+### Other
+
+- Cliff update
+- [CLI] `auth login --api-key` rejected with misleading "Unknown flag (auth_conflict)" — API-key login (US-11.1.1) not implemented [task-7c9c13d7-8d7c-4c50-8339-07f6b81b01a9]
+- Merge branch 'gramdy/NIM-7c9c13d7' into 'master'
+- [CLI] `account sessions revoke` allows revoking the current session (guard compares raw token vs hash prefix) [task-cb28c68f-2e76-427a-b7ca-7741b1a3e7ff]
+- Merge branch 'gramdy/NIM-cb28c68f' into 'master'
+- [CLI] `--debug` / `SCALAXY_DEBUG=1` print no HTTP traces — debug flag never wired into API clients [task-72a04094-70a4-4ca9-be8d-f0642450121a]
+- Merge branch 'gramdy/NIM-72a04094' into 'master'
+- [CLI] `auth status` (session) shows empty Organization "(), (), ()…" and no active project [task-54e3d586-b337-466c-ab73-ad5d106c6da9]
+- Merge branch 'gramdy/NIM-54e3d586' into 'master'
+- [CLI] `servers get` shows empty server details (only Locked=No/false); exits 0 [task-2514fbb2-3835-45bd-8167-cffa453e9432]
+- Merge branch 'gramdy/NIM-2514fbb2' into 'master'
+- [CLI] Destructive commands show prompt and exit 130 instead of 1 when stdin is redirected from NUL on Windows (US-11.10.3 AC2) [task-686e55f9-bd90-4b17-bfb3-cf7c036e4f5a]
+- Merge branch 'gramdy/NIM-686e55f9' into 'master'
+- [CLI] `servers delete` on locked server returns `server_already_deleting` instead of `server_locked` (all 409s collapsed) [task-27abf31c-fb98-4840-93ec-058d56ba2722]
+- Merge branch 'gramdy/NIM-27abf31c' into 'master'
+- [CLI] `scalaxy update --check-only` fails with EC-002 "Failed to fetch latest release from GitHub" [task-b3cd6c9a-fc24-454f-a7fc-38f6326495bc]
+- Merge branch 'gramdy/NIM-b3cd6c9a' into 'master'
+- [CLI] `account update --name` fails with 401 "Session authentication required" (PATCH /account rejects bearer device-flow session) [task-1eaa9b14-4dda-4e98-9385-a13e84d7f8e2]
+- Merge branch 'gramdy/NIM-1eaa9b14' into 'master'
+
 ## [0.1.6] - 2026-11-26
 
 ### Documentation

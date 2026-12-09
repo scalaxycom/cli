@@ -1,15 +1,32 @@
 ## scalaxy auth login
 
-Authenticate via the browser using the OAuth device flow
+Authenticate via the OAuth device flow or with an API key
+
+### Synopsis
+
+Authenticate via the OAuth device flow, or validate and store an API key.
+
+With an API key, the key is checked against the API before it is saved.
 
 ```
 scalaxy auth login [flags]
 ```
 
+### Examples
+
+```
+  scalaxy auth login
+  scalaxy auth login --api-key <value>
+  scalaxy auth login --api-key-value <value>
+  scalaxy auth login --with-api-key
+```
+
 ### Options
 
 ```
-  -h, --help   help for login
+      --api-key-value string   API key to validate and store
+  -h, --help                   help for login
+      --with-api-key           Prompt for an API key with masked input
 ```
 
 ### Options inherited from parent commands

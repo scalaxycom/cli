@@ -6,6 +6,8 @@ Update the CLI to the latest version
 
 Download and install the latest version of the Scalaxy CLI from GitHub releases.
 
+Drafts are always ignored; pre-releases are considered only when the running build is itself a pre-release.
+
 ```
 scalaxy update [flags]
 ```

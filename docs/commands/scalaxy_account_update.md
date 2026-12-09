@@ -2,16 +2,27 @@
 
 Update account profile
 
+### Synopsis
+
+Update the full name on your account.
+
+The email address cannot be changed from the CLI; use the web dashboard.
+
 ```
 scalaxy account update [flags]
+```
+
+### Examples
+
+```
+  scalaxy account update --name "Jane Doe"
 ```
 
 ### Options
 
 ```
-      --email string   New email address for the account
-  -h, --help           help for update
-      --name string    New full name for the account
+  -h, --help          help for update
+      --name string   New full name for the account
 ```
 
 ### Options inherited from parent commands

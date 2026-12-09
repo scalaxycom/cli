@@ -132,11 +132,22 @@ scalaxy auth status
 
 ## Authentication
 
-The CLI supports three authentication methods. Credentials are resolved in this order: the `--api-key` flag → the `SCALAXY_API_KEY` environment variable → a stored interactive session.
+The CLI supports three authentication methods. Credentials are resolved in this order: the `--api-key` flag → the `SCALAXY_API_KEY` environment variable → the stored API key or interactive session in `~/.config/scalaxy/credentials.yaml`. When `SCALAXY_API_KEY` is set it is used by every command, even if a different credential is stored.
+
+With no credential at all, any command that needs authentication exits with code 1 and prints ``Not authenticated. Run `scalaxy auth login` first.``
 
 - **Interactive session** — run `scalaxy auth login` to sign in through a browser-based flow. The resulting session token is stored locally in a credentials file with `0600` permissions. Use `scalaxy auth status` to inspect the active identity and `scalaxy auth logout` to revoke it.
 - **User token** — a personal API key (`--api-key <key>` or `SCALAXY_API_KEY=<key>`) scoped to your account, with `read_only` or `read_write` access. Manage your keys from the dashboard.
 - **Organization token** — an org-scoped API key (`--api-key <key>` or `SCALAXY_API_KEY=<key>`) with granular `resource:action` permissions and no account context. Pass the target organization with `--org` or `SCALAXY_ORG` when needed.
+
+### Logging in with an API key
+
+```bash
+scalaxy auth login --api-key <key>          # or: --api-key-value <key>
+scalaxy auth login --with-api-key           # masked prompt, interactive terminals only
+```
+
+The key is validated against the API key introspection endpoint before it is saved to `~/.config/scalaxy/credentials.yaml` (mode `0600`), and the CLI prints `Authenticated with API key (<prefix>…)`. An invalid, revoked or expired key exits with code 1 and nothing is saved; the key is never printed, not even with `--debug`. Without a terminal and without a value, the command exits with code 1. `scalaxy auth status` then reports the auth method as `api-key (stored)`, and `scalaxy auth logout` deletes the stored key locally without contacting the session-revoke endpoint. Logging in again, with either method, replaces the stored credential; a stored session is revoked on the server, best-effort, before an API key replaces it.
 
 For the full guide, see the [authentication documentation](./docs/commands/scalaxy_auth.md).
 
