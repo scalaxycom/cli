@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [0.1.10] - 2026-12-10
+
+### Other
+
+- [CLI] servers list shows empty Plan and Region in table/JSON/YAML output (servers get correct) [task-97c2fb0b-cba3-4807-adc1-1b50ea536c8b]
+- Merge branch 'gramdy/NIM-97c2fb0b' into 'master'
+
+## [0.1.9] - 2026-12-10
+
+### Other
+
+- [CLI] `scalaxy update` fails with EC-004 "Platform … not supported in release v0.1.8" on all platforms (windows-amd64, linux-arm64) [task-6c0257b8-06ce-4b35-a152-b9b98c35f53a]
+- Merge branch 'gramdy/NIM-6c0257b8' into 'master'
+
 ## [0.1.8] - 2026-12-10
 
 ### Other
