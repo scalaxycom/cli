@@ -4,6 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+## [0.1.11] - 2026-12-15
+
+### Other
+
+- [CLI] account update prints empty Status/Created (PATCH /account response missing status, mfa_enabled, created_at) [task-533a9b1c-6df2-4822-9100-128eeaae470d]
+- Merge branch 'gramdy/NIM-533a9b1c' into 'master'
+- [CLI] `projects list` shows empty ROLE column; replace with ENVIRONMENT [task-d5c6860d-fbaa-4457-a2a7-13b9b5425bd4]
+- Merge branch 'gramdy/NIM-d5c6860d' into 'master'
+- [CLI] servers list exits 2 instead of 1 on API 4xx (e.g. 400 INVALID_FILTER for --status invalid) [task-38dd2bb1-23b3-4d33-82c6-01c9ea30378c]
+- Merge branch 'gramdy/NIM-38dd2bb1' into 'master'
+- [CLI] API errors printed as plain text when --output json is requested [task-0371adec-5413-4501-8ca0-0bf6eadd4950]
+- Merge branch 'gramdy/NIM-0371adec' into 'master'
+- [CLI] --compact flag not supported for JSON output [task-dc284cbb-bff3-4d6b-b113-4fd5fe2e814a]
+- Merge branch 'gramdy/NIM-dc284cbb' into 'master'
+- [CLI] Configured default-output ignored — commands always use table unless --output is passed [task-6f12aa68-5ed7-48ab-b395-7d65dc4260e0]
+- Merge branch 'gramdy/NIM-6f12aa68' into 'master'
+
+## [0.1.10] - 2026-12-10
+
+### Other
+
+- [CLI] servers list shows empty Plan and Region in table/JSON/YAML output (servers get correct) [task-97c2fb0b-cba3-4807-adc1-1b50ea536c8b]
+- Merge branch 'gramdy/NIM-97c2fb0b' into 'master'
+
 ## [0.1.9] - 2026-12-10
 
 ### Other
